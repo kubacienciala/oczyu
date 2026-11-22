@@ -244,3 +244,38 @@ details mark { background: none; color: var(--o); font-weight: 800; }
 .hub-pack { margin-bottom: 20px; scroll-margin-top: 80px; }
 .hub-pack h3 { font-size: 18px; margin: 18px 0 8px; }
 @media (max-width: 520px) { .card.owl img { width: 64px; } }
+
+/* Poradniki SEO (folder/index.html, generuje narzedzia/poradniki.py) – poza menu */
+.article { max-width: 800px; }
+.article h1 { line-height: 1.15; }
+.article h3 { font-size: 20px; margin: 1.4em 0 0.4em; }
+.article .read-more { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--edge); }
+.article .read-more ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.pdf-intro { margin-top: 24px; }
+.pdf-cards { display: grid; gap: 16px; margin: 20px 0 28px; }
+.pdf-cards.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pdf-card {
+  display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center;
+  background: var(--card); border-radius: var(--radius); padding: 18px; border-bottom: 6px solid var(--edge);
+  box-shadow: 0 10px 24px rgba(35, 48, 92, 0.06);
+}
+.pdf-cards.many .pdf-card { grid-template-columns: 90px 1fr; gap: 14px; }
+.pdf-card img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--edge); }
+.pdf-card h3 { margin: 2px 0 6px !important; font-size: 20px; }
+.pdf-card h3 a { color: var(--ink); text-decoration: none; }
+.pdf-card p { margin: 0 0 12px; font-size: 16px; color: var(--ink-soft); }
+.pdf-card .pdf-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-edge); }
+.pdf-card .btn.small { align-self: auto; }
+.app-cta {
+  display: flex; gap: 20px; align-items: flex-start; margin: 24px 0 32px; padding: 24px;
+  background: linear-gradient(160deg, #f3edff, #fff4e5); border-radius: var(--radius); border-bottom: 6px solid var(--edge);
+}
+.app-cta img { width: 96px; height: auto; flex: none; }
+.app-cta h3 { margin: 0 0 8px !important; }
+.app-cta p { margin: 0 0 12px; }
+@media (max-width: 640px) {
+  .pdf-cards.many { grid-template-columns: 1fr; }
+  .pdf-card, .pdf-cards.many .pdf-card { grid-template-columns: 84px 1fr; gap: 14px; padding: 14px; }
+  .app-cta { flex-direction: column; padding: 20px; }
+  .app-cta img { width: 64px; }
+}
