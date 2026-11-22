@@ -113,13 +113,23 @@ def pdf_block(ids):
     return f'{intro}    <div class="{cls}">\n' + '\n'.join(cards) + '\n    </div>'
 
 
+PLAY = 'https://play.google.com/store/apps/details?id=pl.oczyu.gra&utm_source='
+
+
+def store_badges(ct):
+    return (f'<div class="stores-badges">'
+            f'<a href="{e(APP_STORE + ct)}"><img src="../assets/badges/app-store-pl.svg" alt="Pobierz w App Store" width="132" height="44"></a>'
+            f'<a href="{e(PLAY + ct)}"><img src="../assets/badges/google-play-pl.webp" alt="Pobierz z Google Play" width="148" height="44"></a>'
+            f'</div>')
+
+
 def app_block(ct):
     return f'''    <aside class="app-cta">
       <img src="../assets/sowka.png" width="96" height="96" alt="" loading="lazy">
       <div>
-        <h3>Ćwicz z Sówką w grze „Ó czy U?”</h3>
-        <p>Dziecko przeciąga słowa do koszyków „ó” i „u”, „rz” i „ż”, „h” i „ch”, lektor czyta każde słowo, a trudne słowa wracają w powtórkach. Ponad 170 słów na mapie krain, bez reklam i bez zbierania danych.</p>
-        <div class="cta"><a class="btn" href="{APP_STORE}{ct}">Pobierz z App Store</a><a class="btn small" href="../graj/">Zagraj w przeglądarce</a></div>
+        <h3>Pobierz aplikację „Ó czy U?”</h3>
+        <p>Dziecko przeciąga słowa do koszyków „ó” i „u”, „rz” i „ż”, „h” i „ch”, lektor czyta każde słowo, a trudne słowa wracają w powtórkach. Ponad 170 słów na mapie krain, bez reklam i bez zbierania danych. Na iPhone’a, iPada i Androida.</p>
+        {store_badges(ct)}
       </div>
     </aside>'''
 
@@ -128,9 +138,9 @@ def graj_block(ct):
     return f'''    <aside class="app-cta">
       <img src="../assets/sowka.png" width="96" height="96" alt="" loading="lazy">
       <div>
-        <h3>Gra ortograficzna online: „Ó czy U?”</h3>
-        <p>Pierwsze krainy gry działają od razu w przeglądarce – na komputerze, tablecie i telefonie, bez instalowania i bez zakładania konta. Dziecko przeciąga słowa do właściwych koszyków, a po każdym błędzie Sówka mówi regułę.</p>
-        <div class="cta"><a class="btn" href="../graj/">Zagraj w przeglądarce</a><a class="btn small" href="{APP_STORE}{ct}">Pobierz z App Store</a></div>
+        <h3>Gra ortograficzna na telefon i tablet: „Ó czy U?”</h3>
+        <p>Dziecko przeciąga słowa do właściwych koszyków, lektor czyta każde słowo, a po każdym błędzie Sówka mówi regułę. Bez reklam, bez zakładania konta i bez zbierania danych.</p>
+        {store_badges(ct)}
       </div>
     </aside>'''
 
